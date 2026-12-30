@@ -9,3 +9,5 @@ __pycache__
 work
 outputs
 git-data
+
+sitclub-backup-*.tar.gz

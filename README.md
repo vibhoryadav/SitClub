@@ -1,18 +1,18 @@
 # SitClub
 
-SitClub is a self-hosted Git hosting project for clubs, students, and small teams.
+SitClub v0.1.0 is a self-hosted Git hosting app for clubs, students, and small teams.
 The local preview supports accounts, public and private repositories, and Git over HTTP.
 
 ## Run with Docker
 
-Install Docker with Compose, then run
+Check out tag v0.1.0 and install Docker with Compose, then run
 
 ```sh
 docker compose up --build
 ```
 
-Open http://localhost:8080. Stop with `docker compose down`. The database persists
-in the named volume. This development configuration uses Django's development
+Open http://localhost:8080. Stop with `docker compose down`. The database and repositories persist
+in the named volume. See the [backup and restore guide](docs/BACKUP.md). This development configuration uses Django's development
 server and is bound to loopback. Do not expose it to the internet.
 
 ## Run locally
@@ -105,12 +105,13 @@ python -m pytest
 SITCLUB_DEBUG=1 python manage.py check
 ```
 
-## Project status
+## Release and support
 
-See [PROGRESS.md](PROGRESS.md) and [docs/CHECKLIST.md](docs/CHECKLIST.md).
-The Compose setup is for local development. Public deployment requires a
-production application server, HTTPS, hardened proxy configuration, persistent
-secrets and the remaining security work described in the PRD.
+This release was verified on SQLite with the loopback Compose stack. Public
+hosting requires an operator-configured production WSGI server and HTTPS reverse
+proxy. Review [SECURITY.md](SECURITY.md) and the
+[release checklist](docs/CHECKLIST.md) before exposing an instance. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for development and verification.
 
 ## Licence
 

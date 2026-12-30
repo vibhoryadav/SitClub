@@ -130,3 +130,26 @@ Verification
 
 The policy drafts still need legal review before public hosting. Native zoom,
 screen-reader coverage, and a full accessibility conformance review remain open.
+
+## M6 · Milestone 7 — Security review and v0.1.0
+
+Date 2026-12-31
+
+- Updated the nginx image and pytest pin, tightened proxy request handling,
+  bounded account passwords, and excluded Git replacement refs.
+- Finished the README, third-party inventory, backup and restore guide,
+  security policy, contribution guide and release checklist.
+- Verified a clean checkout and rehearsed backup and restore into a new volume.
+
+Verification
+
+- `python -m pytest -q` in the clean Compose app — 32 passed, 18 subtests passed.
+- `python manage.py check` — no issues. Migration check — no changes detected.
+- `pip-audit -r requirements.txt` — no known vulnerabilities reported.
+- Clean Compose smoke test — sign-up, private repo creation, token, push, clone,
+  fetch, private 404 parity, commit browsing and policy page verified.
+- Backup rehearsal — restored login, Git data and privacy behavior on an empty volume.
+- Non-debug `manage.py check --deploy` — two HSTS warnings for the operator’s
+  subdomain and preload choices. The loopback release does not certify a public
+  deployment. Legal and accessibility checks for public hosting are listed in
+  `docs/CHECKLIST.md`.

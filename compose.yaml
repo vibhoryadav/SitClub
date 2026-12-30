@@ -14,7 +14,7 @@ services:
       timeout: 3s
       retries: 15
   proxy:
-    image: nginx:1.28.1-alpine
+    image: nginx:1.30.9-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
     ports:
       - "127.0.0.1:8080:80"
     volumes:

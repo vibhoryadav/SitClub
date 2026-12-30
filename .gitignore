@@ -12,3 +12,5 @@ work/
 outputs/
 staticfiles/
 git-data/
+
+sitclub-backup-*.tar.gz

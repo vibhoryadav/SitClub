@@ -10,7 +10,22 @@ if not SECRET_KEY:
         raise RuntimeError("Set SITCLUB_SECRET_KEY when debug is disabled.")
     SECRET_KEY = secrets.token_urlsafe(48)
 
-ALLOWED_HOSTS = os.environ.get("SITCLUB_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+ALLOWED_HOSTS = [
+    host.strip() for host in
+    os.environ.get("SITCLUB_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",")
+    if host.strip()
+]
+if not DEBUG and (not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS):
+    raise RuntimeError("Configure explicit SITCLUB_ALLOWED_HOSTS when debug is disabled.")
+
+# Enable only behind a proxy that replaces the incoming header and is the
+# application's sole network peer. The bundled loopback proxy strips it.
+if not DEBUG and os.environ.get("SITCLUB_TRUST_HTTPS_PROXY") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = not DEBUG
+SECURE_HSTS_SECONDS = int(os.environ.get("SITCLUB_HSTS_SECONDS", "0")) if not DEBUG else 0
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 100
+DATA_UPLOAD_MAX_MEMORY_SIZE = 512 * 1024
 INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
