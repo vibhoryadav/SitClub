@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="{% static 'core/site.css' %}">
   <script src="{% static 'core/accessibility.js' %}" defer></script>
 </head>
-<body>
+<body class="{% if request.resolver_match.url_name == 'home' %}landing{% endif %}">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><a class="wordmark" href="{% url 'home' %}">SitClub</a><nav aria-label="Account">
+  <header class="site-header"><a class="wordmark" href="{% url 'home' %}"><span class="pine" aria-hidden="true"></span>SitClub</a><nav aria-label="Account">
     {% if user.is_authenticated %}
-      <a href="{% url 'account' %}">Account</a>
+      <a href="{% url 'account' %}">Repositories</a>
       {% if user.is_staff %}<a href="{% url 'site-settings' %}">Site settings</a>{% endif %}
       <form action="{% url 'sign-out' %}" method="post">{% csrf_token %}<button>Sign out</button></form>
     {% else %}
@@ -21,13 +21,6 @@
     {% endif %}
   </nav></header>
   <main id="main" class="content" tabindex="-1">
-    {% if not site_configuration.operator_configured %}
-      <aside class="setup-notice" aria-label="Operator setup">
-        <p>Operator details are incomplete.
-          {% if user.is_staff %}<a href="{% url 'site-settings' %}">Complete site settings</a>{% endif %}
-        </p>
-      </aside>
-    {% endif %}
     {% block content %}
     {% endblock %}
   </main>
@@ -38,6 +31,13 @@
       <a href="{% url 'legal-page' 'cookies' %}">Cookie Policy</a>
       <a href="{% url 'legal-page' 'refunds' %}">Refund Policy</a>
     </nav>
+    {% if not site_configuration.operator_configured %}
+      <aside class="setup-notice" aria-label="Operator setup">
+        <p>Operator details are incomplete.
+          {% if user.is_staff %}<a href="{% url 'site-settings' %}">Complete site settings</a>{% endif %}
+        </p>
+      </aside>
+    {% endif %}
   </footer>
 </body>
 </html>

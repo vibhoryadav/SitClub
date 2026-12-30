@@ -179,3 +179,171 @@ body { overflow-wrap: anywhere; }
 .account-form legend { font-weight: 700; }
 .policy-text p { margin-block: var(--space-3); }
 .content address { font-style: normal; }
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+:root {
+  --surface: #fcfbf5;
+  --text: #142f27;
+  --muted: #4f615a;
+  --accent: #176342;
+  --line: #d6dfd4;
+  --wash: #edf2e9;
+  --sky: #faf7e9;
+  --radius: 6px;
+  --gutter: max(6vw, (100vw - 1152px) / 2);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #11221d;
+    --panel: #192e26;
+    --text: #f5f4e8;
+    --muted: #c2cdc5;
+    --accent: #9cdcb1;
+    --line: #39554a;
+    --wash: #203c31;
+    --sky: #193c39;
+  }
+}
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main.content { flex: 1; width: 100%; max-width: none; padding: 48px var(--gutter) 72px; }
+.site-header, .site-footer { padding-inline: var(--gutter); background: var(--surface); }
+.site-header { padding-block: 16px; }
+.site-header nav { gap: 24px; }
+.site-header a, .site-footer a, .profile a, .repository-nav a, .projects a, .repository-list a {
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-header a, .site-header button { color: var(--text); font-weight: 600; }
+.site-header button, .site-header nav a[href="/sign-up/"], .secondary {
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: transparent;
+  padding: 8px 20px;
+}
+.wordmark { gap: 10px; font-size: 27px; letter-spacing: -1.2px; }
+.wordmark:hover { text-decoration: none; }
+.pine {
+  width: 32px;
+  height: 36px;
+  background: var(--accent);
+  clip-path: polygon(44% 0,56% 0,56% 10%,66% 10%,66% 21%,76% 21%,76% 31%,66% 31%,66% 39%,80% 39%,80% 50%,90% 50%,90% 60%,76% 60%,76% 67%,90% 67%,90% 75%,100% 75%,100% 84%,56% 84%,56% 100%,44% 100%,44% 84%,0 84%,0 75%,10% 75%,10% 67%,24% 67%,24% 60%,10% 60%,10% 50%,20% 50%,20% 39%,34% 39%,34% 31%,24% 31%,24% 21%,34% 21%,34% 10%,44% 10%);
+}
+h1, h2, h3, legend { letter-spacing: -.035em; font-weight: 600; }
+h1 { font-size: clamp(2rem,3vw,2.75rem); }
+h2 { font-size: 1.35rem; }
+.site-footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 20px; font-size: .875rem; }
+.site-footer a { color: var(--muted); }
+.site-footer .setup-notice { margin: 0; padding: 0; border: 0; background: transparent; }
+.setup-notice p::before { content: ""; display: inline-block; height: 8px; width: 8px; margin-right: 8px; background: #bd751c; border-radius: 50%; }
+.landing .site-header { background: var(--sky); border: none; }
+.landing main.content { padding: 0; }
+.valley {
+  background: var(--sky) url("valley.png") center bottom / 100% auto no-repeat;
+  image-rendering: pixelated;
+  min-height: clamp(520px,40.55vw,820px);
+  display: flex;
+  padding: clamp(52px,5vw,104px) var(--gutter) calc(11vw + 44px);
+}
+.hero-copy { max-width: min(43vw, 560px); }
+.hero-copy h1 { font-size: clamp(3.25rem,5.7vw,5.5rem); line-height: 1.02; letter-spacing: -.062em; text-wrap: balance; }
+.hero-copy h1 span { color: var(--accent); }
+.hero-copy p { max-width: 400px; font-size: clamp(1.125rem,1.45vw,1.375rem); margin-block: 24px 32px; }
+.actions, .section-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.action, .secondary, button { display: inline-flex; justify-content: center; align-items: center; gap: 16px; min-height: 44px; font-weight: 600; text-decoration: none; }
+.action, button.primary {
+  padding: 10px 20px;
+  color: var(--panel);
+  background: var(--accent);
+  border-radius: var(--radius);
+}
+.action:hover, button.primary:hover { filter: brightness(1.1); text-decoration: none; }
+.actions a { min-height: 52px; padding-inline: 24px; }
+.secondary { color: var(--text); }
+.secondary:hover, button:not(.primary):hover { background: var(--wash); text-decoration: none; }
+button:active, .actions a:active { transform: translateY(1px); }
+.actions span { font-size: 1.375rem; line-height: 1; }
+.features { display: grid; grid-template-columns: repeat(3,1fr); gap: 5vw; padding: 48px var(--gutter) 56px; }
+.features h2 { margin: 0 0 12px; }
+.features span { font: 1.125rem "IBM Plex Mono", monospace; margin-right: 8px; color: var(--accent); }
+.features p { line-height: 1.65; }
+.form-sheet, .profile, .repository-list, .projects, .repository-readme, .account-form fieldset {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.form-sheet { max-width: 480px; margin: 12px auto; padding: clamp(20px,4vw,40px); }
+.form-sheet h1 { font-size: 2rem; }
+.form-sheet .account-form { margin-top: 24px; }
+.form-sheet > p { margin-top: 20px; font-size: .9375rem; }
+.form-sheet button { width: 100%; }
+.account-form label { font-weight: 600; }
+.account-form .helptext, .account-form .helptext ul { color: var(--muted); font-size: .875rem; }
+.account-form .helptext ul { padding-left: 20px; }
+.account-form input, .account-form textarea { margin-top: 6px; accent-color: var(--accent); }
+.account-form input[type=checkbox] { width: 18px; height: 18px; vertical-align: middle; margin-right: 8px; }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) 264px; gap: 48px; }
+.section-heading { justify-content: space-between; margin-bottom: 24px; }
+.section-heading h1, .profile h2 { margin: 0; }
+.profile { align-self: start; padding: 24px; }
+.profile p { padding-bottom: 16px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.profile a { display: flex; align-items: center; min-height: 44px; }
+.projects { margin: 0; list-style: none; padding: 0; }
+.projects li { padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.projects li + li { border-top: 1px solid var(--line); }
+.projects a { min-height: 44px; display: inline-flex; align-items: center; }
+.projects a:first-child { font-size: 1.25rem; font-weight: 600; margin-right: auto; }
+.projects span { color: var(--muted); font-size: .875rem; }
+.repository-nav { gap: 24px; }
+.repository-nav[aria-label="Repository"], .repository-nav[aria-label="Issue states"] { border-bottom: 1px solid var(--line); margin-block: 16px 24px; }
+.repository-nav a { color: var(--muted); }
+.repository-nav a[aria-current] { box-shadow: inset 0 -3px var(--accent); color: var(--text); font-weight: 600; }
+.repository-list li { padding: 6px 20px; }
+.repository-list li:last-child { border: none; }
+.repository-list li:hover { background: var(--wash); }
+.repository-readme { padding: 24px; }
+.repository-readme h2 { margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); font: 1rem "IBM Plex Mono", monospace; }
+.repository-readme h3 { font-size: 1.625rem; margin-block: 16px; }
+.clone-command { display: block; padding: 16px; background: var(--wash); border-radius: var(--radius); margin-bottom: 12px; }
+.branch-picker select, .account-form select { padding-inline: 12px; }
+.policy-text { max-width: 68ch; line-height: 1.75; }
+@media (max-width: 950px) {
+  .valley { padding-top: 36px; padding-bottom: 156px; min-height: 0; }
+  .hero-copy { max-width: 48%; }
+  .hero-copy h1 { font-size: 3rem; }
+  .features { gap: 24px; }
+  .workspace { gap: 24px; }
+}
+@media (max-width: 760px) {
+  .valley { padding-block: 36px 56vw; background-size: 140% auto; background-position: right bottom; }
+  .hero-copy { max-width: 100%; }
+  .hero-copy h1 { font-size: clamp(2.625rem,10vw,4rem); }
+  .hero-copy p { margin-block: 16px 24px; }
+  .features, .workspace { grid-template-columns: minmax(0,1fr); }
+  .features { padding-block: 32px; }
+  .features h2 { margin-bottom: 4px; }
+  .site-header, .site-header nav { gap: 8px 16px; }
+  .site-header nav a[href="/sign-up/"] { padding-inline: 12px; }
+  .site-header { padding-block: 12px; }
+  .actions a { padding-inline: 16px; }
+  .site-footer { padding-block: 16px; }
+  .site-footer nav { gap: 0 12px; }
+  main.content { padding-block: 24px 36px; }
+  .wordmark { font-size: 23px; gap: 6px; }
+  .pine { width: 24px; height: 28px; }
+  .account-form :has(> input[type=checkbox]) > label { max-width: calc(100% - 36px); vertical-align: middle; }
+}
+
+@media (min-width: 960px) {
+  body:has(.form-sheet) .site-header { background: var(--sky); border: none; }
+  .content:has(.form-sheet) {
+    background: var(--sky) url("valley.png") center bottom / 100% auto no-repeat;
+    image-rendering: pixelated;
+    padding-bottom: calc(11vw + 48px);
+  }
+  .form-sheet { margin: 0; max-width: min(42vw, 480px); }
+}

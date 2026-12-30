@@ -153,3 +153,14 @@ Verification
   subdomain and preload choices. The loopback release does not certify a public
   deployment. Legal and accessibility checks for public hosting are listed in
   `docs/CHECKLIST.md`.
+
+## Post-release interface update
+
+Redesigned the public home and authentication pages with original pixel art,
+a new wordmark and light and dark palettes. Signed-in visitors open their
+repository dashboard from the home route. Updated repository navigation,
+lists, account controls and mobile spacing.
+
+Verified 2026-12-31 in Docker. 33 tests and 18 subtests passed. Django checks
+found no issues. Playwright checked home, sign-in and registration at four
+widths from 320 to 1280 pixels. The original demo repository and issue remain.

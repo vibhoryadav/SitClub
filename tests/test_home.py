@@ -23,3 +23,18 @@ def test_security_headers():
 
 def test_unapproved_host_rejected():
     assert Client(HTTP_HOST="localhost").get("/", HTTP_HOST="untrusted.example").status_code == 400
+
+
+def test_signed_in_home_opens_repository_dashboard():
+    from django.contrib.auth import get_user_model
+
+    client = Client(HTTP_HOST="localhost")
+    user = get_user_model().objects.create_user("dashboard-preview")
+    try:
+        client.force_login(user)
+        response = client.get("/", follow=True)
+        assert response.redirect_chain == [(reverse("account"), 302)]
+        assert b"Create repository" in response.content
+        assert b"Git access tokens" in response.content
+    finally:
+        user.delete()

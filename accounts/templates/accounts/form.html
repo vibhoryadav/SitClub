@@ -1,6 +1,7 @@
 {% extends "core/base.html" %}
 {% block title %}{{ title }} · SitClub{% endblock %}
 {% block content %}
+  <section class="form-sheet">
   <h1>{{ title }}</h1>
   {% if title == "Delete account" %}<p>This permanently deletes your account.</p>{% endif %}
   <form method="post" class="account-form">
@@ -11,4 +12,10 @@
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     <button class="primary">{{ title }}</button>
   </form>
+  {% if title == "Sign in" and site_configuration.signups_open %}
+    <p>New to SitClub? <a href="{% url 'sign-up' %}">Create account</a></p>
+  {% elif show_terms %}
+    <p>Already registered? <a href="{% url 'sign-in' %}">Sign in</a></p>
+  {% endif %}
+  </section>
 {% endblock %}

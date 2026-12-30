@@ -1,29 +1,38 @@
 {% extends "core/base.html" %}
-{% block title %}Account · SitClub{% endblock %}
+{% block title %}Repositories · SitClub{% endblock %}
 {% block content %}
-  <h1>Account</h1>
-  <p>Signed in as {{ user.username }}.</p>
-  <h2>Repositories</h2>
-  <p><a href="{% url 'new-repository' %}">Create repository</a></p>
-  <ul>
-    {% for repo in repositories %}
-      <li><a href="{% url 'repository' user.username repo.name %}">{{ repo.name }}</a></li>
-    {% empty %}
-      <li>No repositories yet.</li>
-    {% endfor %}
-  </ul>
-  {% if shared_repositories %}
-    <h2>Shared repositories</h2>
-    <ul>
-      {% for repo in shared_repositories %}
-        <li><a href="{% url 'repository' repo.owner.username repo.name %}">{{ repo.owner.username }}/{{ repo.name }}</a></li>
-      {% endfor %}
-    </ul>
-  {% endif %}
-  <h2>Settings</h2>
-  <ul>
-    <li><a href="{% url 'git-tokens' %}">Git access tokens</a></li>
-    <li><a href="{% url 'change-password' %}">Change password</a></li>
-    <li><a href="{% url 'delete-account' %}">Delete account</a></li>
-  </ul>
+  <div class="workspace">
+    <section>
+      <div class="section-heading">
+        <h1>Repositories</h1>
+        <a class="action" href="{% url 'new-repository' %}">+ Create repository</a>
+      </div>
+      <ul class="projects">
+        {% for repo in repositories %}
+          <li>
+            <a href="{% url 'repository' user.username repo.name %}">{{ repo.name }}</a>
+            <span>{% if repo.private %}Private{% else %}Public{% endif %}</span>
+            <a href="{% url 'repository-issues' user.username repo.name %}">Issues</a>
+          </li>
+        {% empty %}
+          <li>Create your first repository to start pushing code.</li>
+        {% endfor %}
+      </ul>
+      {% if shared_repositories %}
+        <h2>Shared repositories</h2>
+        <ul class="projects">
+          {% for repo in shared_repositories %}
+            <li><a href="{% url 'repository' repo.owner.username repo.name %}">{{ repo.owner.username }}/{{ repo.name }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+    <aside class="profile">
+      <h2>Account</h2>
+      <p>{{ user.username }}</p>
+      <a href="{% url 'git-tokens' %}">Git access tokens</a>
+      <a href="{% url 'change-password' %}">Change password</a>
+      <a href="{% url 'delete-account' %}">Delete account</a>
+    </aside>
+  </div>
 {% endblock %}

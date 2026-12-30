@@ -1,5 +1,20 @@
 {% extends "core/base.html" %}
 {% block content %}
-  <h1>Git hosting for your team</h1>
-  <p>Self-hosted repositories for clubs, students, and small teams.</p>
+<section class="valley">
+  <div class="hero-copy">
+    <h1>Git hosting for your team<span>.</span></h1>
+    <p>Host your code, review changes, and track issues together on your own server.</p>
+    <div class="actions">
+      {% if site_configuration.signups_open %}
+        <a class="action" href="{% url 'sign-up' %}">Create account <span aria-hidden="true">→</span></a>
+      {% endif %}
+      <a class="secondary" href="{% url 'sign-in' %}">Sign in</a>
+    </div>
+  </div>
+</section>
+<section class="features" aria-label="Features">
+  <div><h2><span aria-hidden="true">~/</span> Your repositories</h2><p>Keep projects private or share them publicly. Clone and push with the Git tools you already use.</p></div>
+  <div><h2><span aria-hidden="true">+/-</span> Code history</h2><p>Switch branches, browse files, and see exactly what changed in each commit.</p></div>
+  <div><h2><span aria-hidden="true">#</span> Issue tracking</h2><p>Report bugs, discuss fixes, and close issues with your collaborators.</p></div>
+</section>
 {% endblock %}
