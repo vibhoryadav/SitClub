@@ -66,6 +66,8 @@ class RepositoryTests(LiveServerTestCase):
         hook.write_text("#!/bin/sh\nexit 1\n")
         hook.chmod(0o700)
         self.git("-C", "source", "push", remote, "main", auth=auth)
+        self.assertContains(self.browser.get(self.web_path), "readme.txt")
+        self.assertContains(self.browser.get(self.web_path + "commits/"), "First")
         self.git("clone", remote, "clone", auth=auth)
         self.assertEqual((self.directory / "clone" / "readme.txt").read_text(), "first commit")
         self.git("-C", "clone", "fetch", "origin", auth=auth)

@@ -1,12 +1,85 @@
 {% extends "core/base.html" %}
 {% block title %}{{ repo.name }} · SitClub{% endblock %}
 {% block content %}
+  {% url 'repository' repo.owner.username repo.name as code_url %}
+  {% url 'repository-history' repo.owner.username repo.name as history_url %}
+  {% url 'repository-raw' repo.owner.username repo.name as raw_url %}
   <h1>{{ repo.owner.username }}/{{ repo.name }}</h1>
   <p>{% if repo.private %}Private repository{% else %}Public repository{% endif %}</p>
-  <h2>Clone</h2>
-  <code>git clone {{ request.scheme }}://{{ request.get_host }}/git/{{ repo.owner.username }}/{{ repo.name }}.git</code>
-  {% if repo.private %}<p>Send a Git access token with the first request. The README shows how to configure this.</p>{% endif %}
-  {% if can_manage %}
-    <p><a href="{% url 'repository-settings' repo.owner.username repo.name %}">Repository settings</a></p>
+  <nav class="repository-nav" aria-label="Repository">
+    <a href="{{ code_url }}{% if branch %}?branch={{ branch|urlencode:'' }}{% endif %}"{% if page == "code" %} aria-current="page"{% endif %}>Code</a>
+    <a href="{{ history_url }}{% if branch %}?branch={{ branch|urlencode:'' }}{% endif %}"{% if page == "history" %} aria-current="page"{% endif %}>Commits</a>
+    {% if can_manage %}<a href="{% url 'repository-settings' repo.owner.username repo.name %}">Settings</a>{% endif %}
+  </nav>
+  {% if branches %}
+    <form class="branch-picker" method="get" action="{% if page == 'code' %}{{ code_url }}{% else %}{{ history_url }}{% endif %}">
+      <label for="branch">Branch</label>
+      <select id="branch" name="branch">
+        {% for option in branches %}
+          <option value="{{ option }}"{% if option == branch %} selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+      <button>Switch branch</button>
+    </form>
+  {% endif %}
+  {% if not branch %}
+    <p>This repository has no commits yet.</p>
+  {% elif page == "history" %}
+    <h2>Commit history</h2>
+    <ul class="repository-list">
+      {% for commit in commits %}
+        <li>
+          <a href="{% url 'repository-diff' repo.owner.username repo.name commit.oid %}?branch={{ branch|urlencode:'' }}">{{ commit.subject|default:"Untitled commit" }}</a>
+          <p>{{ commit.author }} · {{ commit.date }} · <code>{{ commit.oid|slice:":12" }}</code></p>
+        </li>
+      {% empty %}<li>No commits on this page.</li>{% endfor %}
+    </ul>
+    <nav class="repository-nav" aria-label="Commit history pages">
+      {% if previous_offset != None %}<a href="?branch={{ branch|urlencode:'' }}&amp;offset={{ previous_offset }}">Newer commits</a>{% endif %}
+      {% if next_offset != None %}<a href="?branch={{ branch|urlencode:'' }}&amp;offset={{ next_offset }}">Older commits</a>{% endif %}
+    </nav>
+  {% elif page == "diff" %}
+    <h2>Commit diff</h2>
+    <p><code>{{ oid }}</code></p>
+    {% if diff is None %}<p>This diff exceeds the browser limits.</p>
+    {% elif diff %}<pre class="repository-source"><code>{{ diff }}</code></pre>
+    {% else %}<p>This commit has no changes against its first parent.</p>{% endif %}
+  {% else %}
+    <nav class="repository-nav" aria-label="File path">
+      <a href="{{ code_url }}?branch={{ branch|urlencode:'' }}">Root</a>
+      {% for part, path in breadcrumbs %}
+        <a href="{{ code_url }}?branch={{ branch|urlencode:'' }}&amp;path={{ path|urlencode:'' }}">{{ part }}</a>
+      {% endfor %}
+    </nav>
+    {% if file %}
+      <h2>{{ file.name }}</h2>
+      <p><a href="{{ raw_url }}?branch={{ branch|urlencode:'' }}&amp;path={{ file.path|urlencode:'' }}">Raw file</a></p>
+      {% if file_text is None %}<p>This file has no text preview.</p>
+      {% else %}<pre class="repository-source"><code>{{ file_text }}</code></pre>{% endif %}
+    {% else %}
+      <h2>Files</h2>
+      <ul class="repository-list">
+        {% for entry in entries %}
+          <li>
+            {% if entry.path %}<a href="{{ code_url }}?branch={{ branch|urlencode:'' }}&amp;path={{ entry.path|urlencode:'' }}">{{ entry.name }}</a>
+            {% else %}{{ entry.name }}{% endif %}
+            {% if entry.kind == 'tree' %}<span>Folder</span>
+            {% elif entry.kind == 'symlink' %}<span>Symbolic link</span>
+            {% elif entry.kind == 'commit' %}<span>Submodule</span>{% endif %}
+          </li>
+        {% empty %}<li>No files in this folder.</li>{% endfor %}
+      </ul>
+      {% if readme %}
+        <section class="repository-readme" aria-label="{{ readme.name }}">
+          <h2>{{ readme.name }}</h2>
+          {{ readme_html }}
+        </section>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+  {% if page == "code" %}
+    <h2>Clone</h2>
+    <code class="clone-command">git clone {{ request.scheme }}://{{ request.get_host }}/git/{{ repo.owner.username }}/{{ repo.name }}.git</code>
+    {% if repo.private %}<p>Send a Git access token with the first request. The setup guide shows how to configure this.</p>{% endif %}
   {% endif %}
 {% endblock %}

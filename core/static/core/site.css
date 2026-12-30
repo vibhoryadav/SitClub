@@ -91,3 +91,45 @@ button {
   cursor: pointer;
 }
 button.primary { color: var(--panel); background: var(--accent); }
+
+.repository-nav, .branch-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0;
+}
+.repository-nav a, .repository-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+.branch-picker select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+}
+.repository-list {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  border-block-start: 1px solid var(--line);
+}
+.repository-list li {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.repository-list span { margin-inline-start: var(--space-2); color: var(--muted); }
+.repository-list p { padding-block-end: var(--space-2); }
+.repository-readme, .repository-source {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  background: var(--panel);
+}
+.repository-readme { margin-block-end: var(--space-6); overflow-wrap: anywhere; }
+.repository-source, .repository-readme pre { overflow: auto; }
+.clone-command { overflow-wrap: anywhere; }

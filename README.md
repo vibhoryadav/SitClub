@@ -63,6 +63,17 @@ to 20 seconds. A 64 MiB per-repository admission check counts existing files and
 incoming push bytes. It is not a filesystem quota. The Compose proxy rate-limits
 Git and account authentication endpoints by connecting IP.
 
+## Browse a repository
+
+Open a repository to browse its files and choose a branch. Select **Commits**
+for history and diffs. Merge commits are compared with their first parent.
+Text previews and raw responses are capped at 256 KiB, and diffs at 512 KiB.
+Symbolic links and submodules appear in listings without being followed.
+
+README previews support headings, unordered lists, paragraphs, and fenced and
+inline code. HTML and Markdown links or images remain text so repository content
+cannot trigger scripts or remote asset requests.
+
 ## Verify
 
 ```sh

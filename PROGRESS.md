@@ -62,3 +62,24 @@ Verification
 
 Private Git clients send their token on the first request to preserve the
 same 404 response as missing repositories. The README documents the command.
+
+## M3 · Milestone 4 — Repository browsing
+
+Date 2026-12-31
+
+- Added branch selection, directory and file views, raw plain-text responses,
+  and escaped README previews.
+- Added paged commit history and bounded diffs for commits reachable from the
+  selected branch. Merge diffs compare with the first parent.
+- Added tests for new pushes appearing on page load, private route parity,
+  escaping, path and ref validation, and output limits.
+
+Verification
+
+- `python -m pytest -q` — 20 passed.
+- `python manage.py check` — no issues.
+- `python manage.py makemigrations --check --dry-run` — no changes detected.
+- `docker compose up --build -d` — app and proxy started, HTTP smoke test passed.
+- `docker compose exec -T app python -m pytest -q` — 20 passed.
+
+README rendering uses a limited Markdown renderer with literal HTML, links and images.

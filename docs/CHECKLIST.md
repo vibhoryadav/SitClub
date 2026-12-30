@@ -1,6 +1,6 @@
 # Requirements evidence
 
-Status reflects milestones 1 through 3. FAIL means the requirement is not implemented
+Status reflects milestones 1 through 4. FAIL means the requirement is not implemented
 or has no verification yet. Later milestones must replace these entries with
 specific evidence. NEEDS HUMAN indicates a manual check still required.
 
@@ -24,12 +24,12 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Template injection | FAIL | Static template only; test user content escaping when introduced. |
 | XXE | N/A | No user XML parsing is implemented. Recheck at release. |
 | WebSockets | N/A | No WebSocket routes or libraries are configured. |
-| Path traversal | FAIL | Git paths use UUIDs. Tests reject invalid repository names and unsupported endpoints. File browsing paths and refs remain for milestone 4. |
-| Command injection | FAIL | Git transport uses argument arrays and a fixed CGI endpoint allowlist. Browsing commands and ref validation remain for milestone 4. |
+| Path traversal | PASS | Git paths use UUIDs. Browser tests reject traversal, special pathspecs and symlink access. |
+| Command injection | PASS | Git transport and browser use argument arrays. Browser refs come from enumerated branches or validated object IDs, and file paths use literal pathspecs after `--`. |
 | User hooks and config | PASS | Git init uses an empty template, Git runs with isolated config, and the push test verifies that a rejecting hook is ignored. |
-| Markdown XSS and raw content | FAIL | Milestone 4 |
+| Markdown XSS and raw content | PASS | Browser tests verify escaped README HTML, escaped diff output, and raw plain text with nosniff. |
 | CSRF, CSP, cookies and HTTPS | FAIL | Django CSRF middleware and CSP configured; CSP tested in `test_security_headers`. Account mutation CSRF tests pass. Production HTTPS remains. |
-| Rate, push, storage, diff and process limits | FAIL | Local proxy limits Git and sign-in request rates. Git tests verify body and storage admission limits. Diff limits and production proxy review remain. |
+| Rate, push, storage, diff and process limits | FAIL | Local proxy limits Git and sign-in request rates. Tests verify body, storage admission, raw file and diff output limits. Production proxy review remains. |
 | Secrets and default passwords | PASS | `.gitignore` excludes local secrets and databases. `.env.example` contains no secret. Review tracked files before release. |
 
 ## Design and UX

@@ -4,12 +4,14 @@ import subprocess
 from django import forms
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.http import HttpResponseNotFound
+from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
 from accounts.permissions import can_read_repository, can_write_repository
 
+from . import browse
+from .readme import render_readme
 from .models import AccessToken, Repository
 from .storage import initialize_repository, remove_repository, storage_lock
 from .tokens import issue_token
@@ -56,14 +58,84 @@ def create(request):
 
 
 @require_http_methods(["GET"])
-def detail(request, owner, name):
+def detail(request, owner, name, page="code", oid=None):
     repo = Repository.objects.select_related("owner").filter(owner__username=owner, name=name).first()
     if not repo or not can_read_repository(request.user, repo):
         return not_found()
-    return render(request, "repositories/detail.html", {
+    context = {
         "repo": repo,
         "can_manage": can_write_repository(request.user, repo),
-    })
+        "page": page,
+    }
+    try:
+        options = browse.branches(repo)
+        if not options and request.GET.get("branch") is not None:
+            raise browse.MissingObject
+        branch = browse.selected_branch(options, request.GET.get("branch"))
+        context.update(branches=options, branch=branch)
+        path = request.GET.get("path", "")
+        if branch:
+            tip = options[branch][0]
+            if page == "history":
+                load_history(request, context, repo, tip)
+            elif page == "diff":
+                context.update(diff=browse.commit_diff(repo, tip, oid), oid=oid)
+            else:
+                raw_response = load_tree(context, repo, tip, path, raw=page == "raw")
+                if raw_response is not None:
+                    raw_response["Cache-Control"] = "no-store"
+                    return raw_response
+        elif page in {"raw", "diff"} or path:
+            raise browse.MissingObject
+    except browse.MissingObject:
+        return not_found()
+    except browse.BrowseLimit:
+        return HttpResponse("Git data exceeds the browser limits.", status=413)
+    except OSError:
+        logger.exception("Repository browser unavailable")
+        return HttpResponse("Repository browser unavailable.", status=503)
+    response = render(request, "repositories/detail.html", context)
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+def load_history(request, context, repo, tip):
+    offset = request.GET.get("offset", "0")
+    if not offset.isascii() or not offset.isdecimal() or len(offset) > 6:
+        raise browse.MissingObject
+    offset = int(offset)
+    size = browse.HISTORY_PAGE_SIZE
+    commits = browse.commit_history(repo, tip, offset)
+    context.update(
+        commits=commits[:size],
+        previous_offset=max(0, offset - size) if offset else None,
+        next_offset=offset + size if len(commits) > size and offset + size < 1_000_000 else None,
+    )
+
+
+def load_tree(context, repo, tip, path, raw):
+    entry = browse.find_entry(repo, tip, path) if path else None
+    if raw:
+        if not entry:
+            raise browse.MissingObject
+        return HttpResponse(browse.blob(repo, entry), content_type="text/plain; charset=utf-8")
+    parts = path.split("/") if path else []
+    context["breadcrumbs"] = [(part, "/".join(parts[:index])) for index, part in enumerate(parts, 1)]
+    if entry and entry.kind == "blob":
+        context.update(file=entry, file_text=browse.plain_text(browse.blob(repo, entry)))
+        return None
+    entries = browse.tree_entries(repo, entry.oid if entry else tip, path)
+    context["entries"] = entries
+    readme = next((item for item in entries if item.kind == "blob" and
+                   item.name.lower() in {"readme.md", "readme.markdown", "readme.txt", "readme"}), None)
+    if readme:
+        try:
+            text = browse.plain_text(browse.blob(repo, readme))
+        except browse.BrowseLimit:
+            text = None
+        if text is not None:
+            context.update(readme=readme, readme_html=render_readme(text))
+    return None
 
 
 @login_required
