@@ -1,0 +1,65 @@
+# Requirements evidence
+
+Status reflects milestone 1 only. FAIL means the requirement is not implemented
+or has no verification yet. Later milestones must replace these entries with
+specific evidence. NEEDS HUMAN indicates a manual check still required.
+
+## Security
+
+| Requirement | Status | Evidence or remaining work |
+|---|---|---|
+| HTTP/2 Rapid Reset | NEEDS HUMAN | Review deployed proxy version and HTTP/2 limits before exposure. Local proxy listens on HTTP only. |
+| Username validation | FAIL | Milestone 2 |
+| SAML, OAuth, GraphQL, JWT absent | PASS | `sitclub/urls.py`, `requirements.txt` and `INSTALLED_APPS` contain no such integrations. Recheck at release. |
+| 2FA replay | N/A | 2FA is excluded from v1. |
+| ReDoS and input limits | FAIL | Validate user inputs as features are added. |
+| Request smuggling | FAIL | Proxy configuration needs production hardening and integration tests. |
+| Cache poisoning | FAIL | Host rejection tested in `test_unapproved_host_rejected`; authenticated no-store needs an account test. |
+| Spoofed IP | FAIL | Local proxy overwrites X-Forwarded-For in `nginx.conf`; deployment trust boundary needs testing. |
+| Permission checks | FAIL | Shared permission module planned for milestone 2. |
+| Random tokens | FAIL | Milestone 3 |
+| Constant-time comparisons | FAIL | Milestone 3 |
+| Padding oracle | N/A | No custom encryption or decryption is implemented. Recheck at release. |
+| Prototype pollution | N/A | No JavaScript or object merging is implemented. Recheck at release. |
+| Template injection | FAIL | Static template only; test user content escaping when introduced. |
+| XXE | N/A | No user XML parsing is implemented. Recheck at release. |
+| WebSockets | N/A | No WebSocket routes or libraries are configured. |
+| Path traversal | FAIL | Milestone 3 |
+| Command injection | FAIL | Milestone 3 |
+| User hooks and config | FAIL | Milestone 3 |
+| Markdown XSS and raw content | FAIL | Milestone 4 |
+| CSRF, CSP, cookies and HTTPS | FAIL | Django CSRF middleware and CSP configured; CSP tested in `test_security_headers`. HTTPS and form tests remain. |
+| Rate, push, storage, diff and process limits | FAIL | Local proxy has request limits; application limits remain. |
+| Secrets and default passwords | PASS | `.gitignore` excludes local secrets and databases. `.env.example` contains no secret. Review tracked files before release. |
+
+## Design and UX
+
+| Requirement | Status | Evidence or remaining work |
+|---|---|---|
+| IBM fonts and licences | PASS | `test_bundled_fonts_and_licences` checks bundled font signatures and licence files. |
+| Design tokens, neutral surfaces, accent, dark theme | PASS | `test_theme_tokens_present` checks core tokens and dark theme declaration. |
+| Grid, radii, layout, banned styles | NEEDS HUMAN | Inspect `core/static/core/site.css` and home page visually. |
+| Plain copy and clear feedback | NEEDS HUMAN | Review home copy; interactive feedback comes with later pages. |
+| Motion and reduced motion | PASS | `test_theme_tokens_present` checks reduced-motion declaration. Interactive motion needs later review. |
+| Touch targets and responsive layout | NEEDS HUMAN | Inspect at 320px and on a touch device. |
+
+## Accessibility
+
+| Requirement | Status | Evidence or remaining work |
+|---|---|---|
+| Language and skip link | PASS | `test_home_renders` |
+| Keyboard, focus, labelled fields, errors and alt text | NEEDS HUMAN | Check keyboard and assistive technology as pages are added. |
+| WCAG 2.2 AA contrast, 200% zoom | NEEDS HUMAN | Review both themes and zoom before release. |
+
+## Legal and privacy
+
+| Requirement | Status | Evidence or remaining work |
+|---|---|---|
+| Editable legal policies and operator details warning | FAIL | Milestone 6 |
+| Essential cookies only, no tracking | NEEDS HUMAN | Review deployed cookies and network requests after account pages exist. |
+| Minimal registration data, unchecked terms, age declaration | FAIL | Milestone 2 |
+| Minors and parental consent | FAIL | Enforce default 18+ declaration in milestone 2. Minors are outside v1. |
+| No email or unsubscribe | N/A | Email delivery is excluded from v1. |
+| No purchases, hidden fees or deceptive claims | NEEDS HUMAN | Review all pages and policy drafts in milestone 6. |
+| Dependency and licence audit | FAIL | Initial inventory in `THIRD_PARTY.md`; full audit planned for milestone 7. |
+| Legal review | NEEDS HUMAN | Operator must arrange review before public hosting. |
