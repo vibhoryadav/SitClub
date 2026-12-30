@@ -1,11 +1,11 @@
 # SitClub
 
-SitClub v0.1.0 is a self-hosted Git hosting app for clubs, students, and small teams.
+SitClub v0.1.1 is a self-hosted Git hosting app for clubs, students, and small teams.
 The local preview supports accounts, public and private repositories, and Git over HTTP.
 
 ## Run with Docker
 
-Check out tag v0.1.0 and install Docker with Compose, then run
+Check out tag v0.1.1 and install Docker with Compose, then run
 
 ```sh
 docker compose up --build

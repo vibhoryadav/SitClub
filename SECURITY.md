@@ -11,7 +11,7 @@ are authorized to test. Security fixes are intended for the latest release.
 
 ## Deployment scope
 
-The v0.1.0 Compose setup uses a development application server and cleartext
+The v0.1.1 Compose setup uses a development application server and cleartext
 HTTP on loopback. Before public hosting, use a production WSGI server and a
 maintained TLS reverse proxy, and review the actual deployment against the
 [security checklist](docs/CHECKLIST.md).
