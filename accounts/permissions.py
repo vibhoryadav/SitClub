@@ -6,3 +6,11 @@ def can_manage_account(actor, account):
         and actor.pk is not None
         and actor.pk == account.pk
     )
+
+
+def can_read_repository(actor, repository):
+    return not repository.private or can_manage_account(actor, repository.owner)
+
+
+def can_write_repository(actor, repository):
+    return can_manage_account(actor, repository.owner)

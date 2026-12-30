@@ -39,3 +39,26 @@ Verification
 - `python manage.py makemigrations --check --dry-run` — no changes detected.
 - `python manage.py migrate --noinput` — account migration applied to a copy of
   the milestone 1 database.
+
+## M2 · Milestone 3 — Repositories and Git over HTTP
+
+Date 2026-12-31
+
+- Added public and private repositories with create, rename and deletion.
+- Added clone, fetch and owner push using system Git, with revocable access
+  tokens and account cleanup for repository storage and token records.
+- Added Git process and request limits, isolated Git configuration, and
+  proxy rate limits. The storage limit is a per-repository admission check.
+
+Verification
+
+- `python -m pytest -q` — 16 passed, including real Git client operations,
+  private and missing response parity, revocation, owner-only pushes,
+  disabled hooks, and request and storage limits.
+- `python manage.py check` — no issues.
+- `python manage.py makemigrations --check --dry-run` — no changes detected.
+- `docker compose up --build -d` — app and proxy started, HTTP smoke test passed.
+- `docker compose exec -T app python -m pytest -q` — 16 passed.
+
+Private Git clients send their token on the first request to preserve the
+same 404 response as missing repositories. The README documents the command.

@@ -8,6 +8,9 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
+from repositories.models import Repository
+from repositories.storage import remove_repository, storage_lock
+
 from .forms import DeleteAccountForm, SignUpForm
 from .models import User
 from .permissions import can_manage_account
@@ -41,7 +44,9 @@ def require_account_owner(request):
 @login_required
 def account(request):
     require_account_owner(request)
-    return render(request, "accounts/account.html")
+    return render(request, "accounts/account.html", {
+        "repositories": Repository.objects.filter(owner=request.user).order_by("name"),
+    })
 
 
 class ChangePassword(PasswordChangeView):
@@ -60,10 +65,13 @@ def delete_account(request):
     require_account_owner(request)
     form = DeleteAccountForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        with transaction.atomic():
+        with storage_lock(), transaction.atomic():
             user = User.objects.select_for_update().get(pk=request.user.pk)
             if user.check_password(form.cleaned_data["password"]):
+                repository_ids = list(Repository.objects.filter(owner=user).values_list("pk", flat=True))
                 user.delete()
+                for repository_id in repository_ids:
+                    transaction.on_commit(lambda pk=repository_id: remove_repository(pk))
                 logout(request)
                 return redirect("home")
         form.add_error("password", "The password is incorrect.")

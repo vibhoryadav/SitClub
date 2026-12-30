@@ -1,6 +1,6 @@
 # Requirements evidence
 
-Status reflects milestones 1 and 2. FAIL means the requirement is not implemented
+Status reflects milestones 1 through 3. FAIL means the requirement is not implemented
 or has no verification yet. Later milestones must replace these entries with
 specific evidence. NEEDS HUMAN indicates a manual check still required.
 
@@ -16,20 +16,20 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Request smuggling | FAIL | Proxy configuration needs production hardening and integration tests. |
 | Cache poisoning | PASS | Host rejection and authenticated no-store are covered by HTTP tests. |
 | Spoofed IP | FAIL | Local proxy overwrites X-Forwarded-For in `nginx.conf`; deployment trust boundary needs testing. |
-| Permission checks | FAIL | Account ownership is covered by tests in milestone 2. Repository permissions follow. |
-| Random tokens | FAIL | Milestone 3 |
-| Constant-time comparisons | FAIL | Milestone 3 |
+| Permission checks | FAIL | Account ownership is covered by tests in milestone 2. Owner-only writes and public/private reads are verified in Git integration tests. Collaborator permissions remain for milestone 5. |
+| Random tokens | PASS | Token issuance uses Python secrets. The token lifecycle test checks one-time display and revocation. |
+| Constant-time comparisons | PASS | Source check of `repositories/tokens.py` confirms digest comparison uses `hmac.compare_digest`. |
 | Padding oracle | N/A | No custom encryption or decryption is implemented. Recheck at release. |
 | Prototype pollution | N/A | No JavaScript or object merging is implemented. Recheck at release. |
 | Template injection | FAIL | Static template only; test user content escaping when introduced. |
 | XXE | N/A | No user XML parsing is implemented. Recheck at release. |
 | WebSockets | N/A | No WebSocket routes or libraries are configured. |
-| Path traversal | FAIL | Milestone 3 |
-| Command injection | FAIL | Milestone 3 |
-| User hooks and config | FAIL | Milestone 3 |
+| Path traversal | FAIL | Git paths use UUIDs. Tests reject invalid repository names and unsupported endpoints. File browsing paths and refs remain for milestone 4. |
+| Command injection | FAIL | Git transport uses argument arrays and a fixed CGI endpoint allowlist. Browsing commands and ref validation remain for milestone 4. |
+| User hooks and config | PASS | Git init uses an empty template, Git runs with isolated config, and the push test verifies that a rejecting hook is ignored. |
 | Markdown XSS and raw content | FAIL | Milestone 4 |
 | CSRF, CSP, cookies and HTTPS | FAIL | Django CSRF middleware and CSP configured; CSP tested in `test_security_headers`. Account mutation CSRF tests pass. Production HTTPS remains. |
-| Rate, push, storage, diff and process limits | FAIL | Local proxy has request limits; application limits remain. |
+| Rate, push, storage, diff and process limits | FAIL | Local proxy limits Git and sign-in request rates. Git tests verify body and storage admission limits. Diff limits and production proxy review remain. |
 | Secrets and default passwords | PASS | `.gitignore` excludes local secrets and databases. `.env.example` contains no secret. Review tracked files before release. |
 
 ## Design and UX

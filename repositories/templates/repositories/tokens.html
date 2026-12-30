@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <h1>Git access tokens</h1>
+  {% if secret %}
+    <p>Copy your token now. It will only be shown once.</p>
+    <code>{{ secret }}</code>
+  {% endif %}
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="primary">Create token</button>
+  </form>
+  <ul>
+    {% for token in tokens %}
+      <li>
+        {{ token.label }}
+        <form action="{% url 'revoke-token' token.pk %}" method="post">
+          {% csrf_token %}<button>Revoke {{ token.label }}</button>
+        </form>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

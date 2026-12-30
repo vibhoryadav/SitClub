@@ -69,3 +69,10 @@ AUTH_PASSWORD_VALIDATORS = [
         "CommonPasswordValidator", "NumericPasswordValidator",
     )
 ]
+
+INSTALLED_APPS += ["repositories"]
+GIT_ROOT = Path(os.environ.get("SITCLUB_GIT_ROOT", BASE_DIR / "git-data")).resolve()
+GIT_MAX_PUSH = 8 * 1024 * 1024
+GIT_MAX_OUTPUT = 32 * 1024 * 1024
+GIT_STORAGE_LIMIT = 64 * 1024 * 1024
+GIT_TIMEOUT = 20

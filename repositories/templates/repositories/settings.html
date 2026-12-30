@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block content %}
+  <h1>Repository settings</h1>
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    {{ form.as_div }}
+    <button class="primary">Save settings</button>
+  </form>
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    <label><input type="checkbox" name="delete" value="yes" required> Permanently delete this repository</label>
+    <button>Delete repository</button>
+  </form>
+{% endblock %}

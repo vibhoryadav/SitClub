@@ -1,8 +1,7 @@
 # SitClub
 
 SitClub is a self-hosted Git hosting project for clubs, students, and small teams.
-The local preview supports account registration and self-service account settings.
-Repository hosting is planned for the next milestone.
+The local preview supports accounts, public and private repositories, and Git over HTTP.
 
 ## Run with Docker
 
@@ -33,6 +32,36 @@ Open http://localhost:8000. Debug mode generates a temporary secret when none is
 provided. For non-debug use, set a strong `SITCLUB_SECRET_KEY` and configure
 `SITCLUB_ALLOWED_HOSTS`. Environment variables are read from the process.
 The example file documents local settings and is not loaded automatically.
+
+## Use Git over HTTP
+
+Sign in, create a repository, then copy its clone URL. Public repositories can
+be cloned and fetched anonymously. Pushes require an owner access token.
+Create or revoke tokens under **Account → Git access tokens**.
+
+Private and missing repositories both return HTTP 404 without valid access.
+Git therefore needs credentials on its first request to a private repository.
+Run the following in Bash or Zsh, replacing the username and URL. The prompt
+keeps the token out of shell history, and Git reads the header from an environment
+variable. Use the same environment option for fetch and push.
+
+```sh
+printf 'Git access token: '
+IFS= read -rs SITCLUB_TOKEN
+printf '\n'
+SITCLUB_AUTH="Authorization: Basic $(printf '%s' "your-username:$SITCLUB_TOKEN" | base64 | tr -d '\n')" \
+  git --config-env=http.extraHeader=SITCLUB_AUTH clone http://localhost:8080/git/your-username/project.git
+unset SITCLUB_TOKEN
+```
+
+Git objects are stored in `git-data/` locally and under `/data/git` in the Compose
+volume. Account deletion removes owned repositories and tokens from live storage.
+Copies in operator backups remain until the operator expires those backups.
+
+The local preview limits Git request bodies to 8 MiB and Git backend requests
+to 20 seconds. A 64 MiB per-repository admission check counts existing files and
+incoming push bytes. It is not a filesystem quota. The Compose proxy rate-limits
+Git and account authentication endpoints by connecting IP.
 
 ## Verify
 

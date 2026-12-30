@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+{% block title %}{{ repo.name }} · SitClub{% endblock %}
+{% block content %}
+  <h1>{{ repo.owner.username }}/{{ repo.name }}</h1>
+  <p>{% if repo.private %}Private repository{% else %}Public repository{% endif %}</p>
+  <h2>Clone</h2>
+  <code>git clone {{ request.scheme }}://{{ request.get_host }}/git/{{ repo.owner.username }}/{{ repo.name }}.git</code>
+  {% if repo.private %}<p>Send a Git access token with the first request. The README shows how to configure this.</p>{% endif %}
+  {% if can_manage %}
+    <p><a href="{% url 'repository-settings' repo.owner.username repo.name %}">Repository settings</a></p>
+  {% endif %}
+{% endblock %}
