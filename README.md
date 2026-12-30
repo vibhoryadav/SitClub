@@ -1,8 +1,8 @@
 # SitClub
 
 SitClub is a self-hosted Git hosting project for clubs, students, and small teams.
-The first milestone establishes the application shell and local development setup.
-Repository hosting and accounts are not available yet.
+The local preview supports account registration and self-service account settings.
+Repository hosting is planned for the next milestone.
 
 ## Run with Docker
 

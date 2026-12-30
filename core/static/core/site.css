@@ -60,3 +60,34 @@ p { color: var(--muted); margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.site-header, .site-header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.site-header { justify-content: space-between; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.account-form { max-width: 28rem; margin-top: var(--space-4); }
+.account-form > div { margin-bottom: var(--space-4); }
+.account-form input:not([type="checkbox"]) {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  background: var(--panel);
+  font: inherit;
+  cursor: pointer;
+}
+button.primary { color: var(--panel); background: var(--accent); }

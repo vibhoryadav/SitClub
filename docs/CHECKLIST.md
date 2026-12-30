@@ -1,6 +1,6 @@
 # Requirements evidence
 
-Status reflects milestone 1 only. FAIL means the requirement is not implemented
+Status reflects milestones 1 and 2. FAIL means the requirement is not implemented
 or has no verification yet. Later milestones must replace these entries with
 specific evidence. NEEDS HUMAN indicates a manual check still required.
 
@@ -9,14 +9,14 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Requirement | Status | Evidence or remaining work |
 |---|---|---|
 | HTTP/2 Rapid Reset | NEEDS HUMAN | Review deployed proxy version and HTTP/2 limits before exposure. Local proxy listens on HTTP only. |
-| Username validation | FAIL | Milestone 2 |
+| Username validation | PASS | Registration tests cover ASCII names, length, reserved names and case-insensitive duplicates. |
 | SAML, OAuth, GraphQL, JWT absent | PASS | `sitclub/urls.py`, `requirements.txt` and `INSTALLED_APPS` contain no such integrations. Recheck at release. |
 | 2FA replay | N/A | 2FA is excluded from v1. |
 | ReDoS and input limits | FAIL | Validate user inputs as features are added. |
 | Request smuggling | FAIL | Proxy configuration needs production hardening and integration tests. |
-| Cache poisoning | FAIL | Host rejection tested in `test_unapproved_host_rejected`; authenticated no-store needs an account test. |
+| Cache poisoning | PASS | Host rejection and authenticated no-store are covered by HTTP tests. |
 | Spoofed IP | FAIL | Local proxy overwrites X-Forwarded-For in `nginx.conf`; deployment trust boundary needs testing. |
-| Permission checks | FAIL | Shared permission module planned for milestone 2. |
+| Permission checks | FAIL | Account ownership is covered by tests in milestone 2. Repository permissions follow. |
 | Random tokens | FAIL | Milestone 3 |
 | Constant-time comparisons | FAIL | Milestone 3 |
 | Padding oracle | N/A | No custom encryption or decryption is implemented. Recheck at release. |
@@ -28,7 +28,7 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Command injection | FAIL | Milestone 3 |
 | User hooks and config | FAIL | Milestone 3 |
 | Markdown XSS and raw content | FAIL | Milestone 4 |
-| CSRF, CSP, cookies and HTTPS | FAIL | Django CSRF middleware and CSP configured; CSP tested in `test_security_headers`. HTTPS and form tests remain. |
+| CSRF, CSP, cookies and HTTPS | FAIL | Django CSRF middleware and CSP configured; CSP tested in `test_security_headers`. Account mutation CSRF tests pass. Production HTTPS remains. |
 | Rate, push, storage, diff and process limits | FAIL | Local proxy has request limits; application limits remain. |
 | Secrets and default passwords | PASS | `.gitignore` excludes local secrets and databases. `.env.example` contains no secret. Review tracked files before release. |
 
@@ -57,8 +57,8 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 |---|---|---|
 | Editable legal policies and operator details warning | FAIL | Milestone 6 |
 | Essential cookies only, no tracking | NEEDS HUMAN | Review deployed cookies and network requests after account pages exist. |
-| Minimal registration data, unchecked terms, age declaration | FAIL | Milestone 2 |
-| Minors and parental consent | FAIL | Enforce default 18+ declaration in milestone 2. Minors are outside v1. |
+| Minimal registration data, unchecked terms, age declaration | PASS | Account tests cover required declarations and registration fields. |
+| Minors and parental consent | PASS | Registration requires an 18+ declaration. Registration for minors is outside v1. |
 | No email or unsubscribe | N/A | Email delivery is excluded from v1. |
 | No purchases, hidden fees or deceptive claims | NEEDS HUMAN | Review all pages and policy drafts in milestone 6. |
 | Dependency and licence audit | FAIL | Initial inventory in `THIRD_PARTY.md`; full audit planned for milestone 7. |
