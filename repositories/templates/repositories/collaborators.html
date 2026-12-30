@@ -6,7 +6,7 @@
   <p>Read allows browsing and fetching. Write also allows pushing and closing or reopening issues.</p>
   <form method="post" class="account-form">
     {% csrf_token %}
-    {% if form.errors %}<p role="alert">Check the errors below.</p>{% endif %}
+    {% include "core/form-errors.html" %}
     {{ form.as_div }}
     <button class="primary">Save collaborator</button>
   </form>

@@ -1,6 +1,6 @@
 # Requirements evidence
 
-Status reflects milestones 1 through 5. FAIL means the requirement is not implemented
+Status reflects milestones 1 through 6. FAIL means the requirement is not implemented
 or has no verification yet. Later milestones must replace these entries with
 specific evidence. NEEDS HUMAN indicates a manual check still required.
 
@@ -48,14 +48,14 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Requirement | Status | Evidence or remaining work |
 |---|---|---|
 | Language and skip link | PASS | `test_home_renders` |
-| Keyboard, focus, labelled fields, errors and alt text | NEEDS HUMAN | Check keyboard and assistive technology as pages are added. |
-| WCAG 2.2 AA contrast, 200% zoom | NEEDS HUMAN | Review both themes and zoom before release. |
+| Keyboard, focus, labelled fields, errors and alt text | NEEDS HUMAN | Playwright verified the signup skip link and error focus. Django tests verify form labels and error associations. Full screen-reader and keyboard coverage remains. |
+| WCAG 2.2 AA contrast, 200% zoom | NEEDS HUMAN | Chromium checked 11 routes in both themes at 320 CSS px and 200% text size. Sampled foreground/background token pairs reached at least 6.96:1 light and 8.68:1 dark. Native browser zoom and full conformance review remain. |
 
 ## Legal and privacy
 
 | Requirement | Status | Evidence or remaining work |
 |---|---|---|
-| Editable legal policies and operator details warning | FAIL | Milestone 6 |
+| Editable legal policies and operator details warning | PASS | Site settings tests verify all four drafts, staff-only edits, escaping, and the operator setup notice. |
 | Essential cookies only, no tracking | NEEDS HUMAN | Review deployed cookies and network requests after account pages exist. |
 | Minimal registration data, unchecked terms, age declaration | PASS | Account tests cover required declarations and registration fields. |
 | Minors and parental consent | PASS | Registration requires an 18+ declaration. Registration for minors is outside v1. |

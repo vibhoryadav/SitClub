@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 from django.contrib.auth import get_user_model
 from django.test import Client, LiveServerTestCase, override_settings
 
+from core.models import SiteSettings
 from repositories.models import AccessToken, Collaborator, Repository
 from repositories.storage import repository_path
 from repositories.tokens import issue_token
@@ -165,6 +166,17 @@ class RepositoryTests(LiveServerTestCase):
 
     @override_settings(GIT_STORAGE_LIMIT=1)
     def test_storage_admission_limit(self):
+        client = Client(HTTP_HOST="localhost")
+        response = client.post(
+            self.git_path + "/git-receive-pack", b"0000",
+            content_type="application/x-git-receive-pack-request",
+            HTTP_AUTHORIZATION=self.auth("owner", self.secret),
+        )
+        self.assertContains(response, "storage limit", status_code=413)
+
+    def test_configured_storage_limit_applies_to_git_pushes(self):
+        SiteSettings.objects.create(repository_limit_mib=1)
+        (repository_path(self.repo.pk) / "operator-test-padding").write_bytes(b"x" * (1024 * 1024))
         client = Client(HTTP_HOST="localhost")
         response = client.post(
             self.git_path + "/git-receive-pack", b"0000",

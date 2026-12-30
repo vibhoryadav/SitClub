@@ -1,0 +1,30 @@
+{% extends "core/base.html" %}
+{% block title %}Site settings · SitClub{% endblock %}
+{% block content %}
+  <h1>Site settings</h1>
+  {% if saved %}<p role="status">Settings saved.</p>{% endif %}
+  <p>Have the policies reviewed before hosting this instance publicly.</p>
+  <form method="post" class="account-form" aria-label="Site settings">
+    {% csrf_token %}
+    {% include "core/form-errors.html" %}
+    <fieldset>
+      <legend>Registration and storage</legend>
+      {{ form.signups_open.as_field_group }}
+      {{ form.repository_limit_mib.as_field_group }}
+    </fieldset>
+    <fieldset>
+      <legend>Public operator details</legend>
+      {{ form.operator_name.as_field_group }}
+      {{ form.operator_contact.as_field_group }}
+      {{ form.operator_address.as_field_group }}
+    </fieldset>
+    <fieldset>
+      <legend>Legal policies</legend>
+      {{ form.privacy_policy.as_field_group }}
+      {{ form.terms_policy.as_field_group }}
+      {{ form.cookie_policy.as_field_group }}
+      {{ form.refund_policy.as_field_group }}
+    </fieldset>
+    <button class="primary">Save settings</button>
+  </form>
+{% endblock %}

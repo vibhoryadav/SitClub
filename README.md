@@ -59,7 +59,7 @@ volume. Account deletion removes owned repositories and tokens from live storage
 Copies in operator backups remain until the operator expires those backups.
 
 The local preview limits Git request bodies to 8 MiB and Git backend requests
-to 20 seconds. A 64 MiB per-repository admission check counts existing files and
+to 20 seconds. The default 64 MiB per-repository admission check counts existing files and
 incoming push bytes. It is not a filesystem quota. The Compose proxy rate-limits
 Git and account authentication endpoints by connecting IP.
 
@@ -84,6 +84,19 @@ Signed-in users with read access can open issues and add comments, including
 on closed issues. Issue authors, write collaborators, and repository owners can
 close or reopen issues. When an account is deleted, issues and comments it
 authored in other repositories remain and display “Deleted account” as the author.
+
+## Configure the instance
+
+Create an operator account with `python manage.py createsuperuser` in the local
+environment, or `docker compose exec app python manage.py createsuperuser`.
+Sign in and open **Site settings** to enter the operator’s legal name, contact
+email, and address, control registration, and change the per-repository push
+admission limit. Existing users can still sign in when registration is closed.
+
+The footer links to four editable policy pages. Replace or review the supplied
+drafts before hosting publicly. The setup notice remains visible until the
+operator’s details are complete. Policy text is published as plain text with
+paragraph breaks.
 
 ## Verify
 

@@ -38,3 +38,7 @@ def can_change_issue_state(actor, repository, issue):
     return can_participate_in_issues(actor, repository) and (
         actor.pk == issue.author_id or can_write_repository(actor, repository)
     )
+
+
+def can_manage_site(actor):
+    return actor.is_authenticated and actor.is_active and actor.is_staff

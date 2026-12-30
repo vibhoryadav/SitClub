@@ -8,10 +8,13 @@ from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
+from core.context import current_configuration
+from core.models import SiteSettings
+
 from repositories.models import Repository
 from repositories.storage import remove_repository, storage_lock
 
-from .forms import DeleteAccountForm, SignUpForm
+from .forms import AccessiblePasswordChangeForm, DeleteAccountForm, SignUpForm
 from .models import User
 from .permissions import can_manage_account
 
@@ -20,12 +23,16 @@ from .permissions import can_manage_account
 def sign_up(request):
     if request.user.is_authenticated:
         return redirect("account")
+    if not current_configuration(request).signups_open:
+        return render(request, "core/signups-closed.html", status=403)
     form = SignUpForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
         user = form.save(commit=False)
         user.terms_accepted_at = user.adult_declared_at = timezone.now()
         try:
-            with transaction.atomic():
+            with storage_lock(), transaction.atomic():
+                if not SiteSettings.current().signups_open:
+                    return render(request, "core/signups-closed.html", status=403)
                 user.save()
         except IntegrityError:
             if not User.objects.filter(username__iexact=user.username).exists():
@@ -33,7 +40,7 @@ def sign_up(request):
             form.add_error("username", "This username is already in use.")
         else:
             return redirect("sign-in")
-    return render(request, "accounts/form.html", {"title": "Create account", "form": form})
+    return render(request, "accounts/form.html", {"title": "Create account", "form": form, "show_terms": True})
 
 
 def require_account_owner(request):
@@ -52,6 +59,7 @@ def account(request):
 
 
 class ChangePassword(PasswordChangeView):
+    form_class = AccessiblePasswordChangeForm
     template_name = "accounts/form.html"
     extra_context = {"title": "Change password"}
     success_url = reverse_lazy("account")

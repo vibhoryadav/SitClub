@@ -104,3 +104,29 @@ Verification
 - `python manage.py makemigrations --check --dry-run` — no changes detected.
 - `docker compose up --build -d` — app and proxy started, HTTP smoke test passed.
 - `docker compose exec -T app python -m pytest -q` — 25 passed without warnings.
+
+## M5 · Milestone 6 — Legal pages, site settings and accessibility
+
+Date 2026-12-31
+
+- Added editable drafts for Privacy, Terms, Cookie and Refund policies, and a
+  setup notice until the operator supplies legal name, contact email and address.
+- Added staff-only controls for registration and the repository push admission limit.
+- Added focusable skip targets, linked form error summaries, keyboard-accessible
+  source scrolling, and responsive form and footer controls.
+
+Verification
+
+- `python -m pytest -q` — 29 passed.
+- `python manage.py check` — no issues.
+- `python manage.py makemigrations --check --dry-run` — no changes detected.
+- Chromium Playwright — 11 routes per theme checked at 320 CSS px with default
+  and 200% text size. Tab and Enter focused the skip target on signup. Invalid
+  signup moved focus to the error summary. Sampled text color pairs met 4.5:1
+  contrast in both themes. [W3C reflow guidance](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
+  and [W3C text resize guidance](https://www.w3.org/WAI/WCAG22/Understanding/resize-text).
+- `docker compose up --build -d` — stack started and served the Refund Policy.
+- `docker compose exec -T app python -m pytest -q` — 29 passed.
+
+The policy drafts still need legal review before public hosting. Native zoom,
+screen-reader coverage, and a full accessibility conformance review remain open.

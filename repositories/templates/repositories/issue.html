@@ -30,7 +30,7 @@
   {% if can_participate %}
     <form method="post" class="account-form">
       {% csrf_token %}
-      {% if form.errors %}<p role="alert">Check the errors below.</p>{% endif %}
+      {% include "core/form-errors.html" %}
       {{ form.as_div }}
       <button class="primary">Add comment</button>
     </form>

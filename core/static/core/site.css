@@ -137,3 +137,45 @@ button.primary { color: var(--panel); background: var(--accent); }
 .issue-body { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--space-3); }
 .account-form textarea { display: block; max-width: 100%; width: 100%; font: inherit; }
 .account-form select { min-height: 44px; font: inherit; }
+
+:root { --control-border: #6a746e; }
+@media (prefers-color-scheme: dark) {
+  :root { --control-border: #9ca9a0; }
+}
+body { overflow-wrap: anywhere; }
+.skip-link { inset-block-start: 0; inset-inline-start: var(--space-2); z-index: 1; }
+:focus-visible, .form-errors:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.site-footer { padding: var(--space-2) var(--space-4); border-block-start: 1px solid var(--line); }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.setup-notice, .form-errors {
+  padding: var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  margin-block-end: var(--space-4);
+}
+.form-errors h2 { margin: 0; font-size: 1.125rem; }
+.form-errors li a { display: inline-flex; align-items: center; min-height: 44px; }
+.form-errors ul { margin-block-end: 0; }
+.account-form input:not([type="checkbox"]), .account-form textarea, .account-form select,
+.branch-picker select {
+  max-width: 100%;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+}
+.account-form textarea { padding: var(--space-2); }
+.account-form :has(> input[type="checkbox"]) > label,
+.account-form label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+.account-form fieldset { min-width: 0; margin: 0 0 var(--space-4); border: 1px solid var(--control-border); }
+.account-form fieldset > :is(input, textarea, select) { margin-block-end: var(--space-3); }
+.account-form legend { font-weight: 700; }
+.policy-text p { margin-block: var(--space-3); }
+.content address { font-style: normal; }

@@ -4,6 +4,7 @@
   <p><a href="{% url 'repository-collaborators' repo.owner.username repo.name %}">Manage collaborators</a></p>
   <form method="post" class="account-form">
     {% csrf_token %}
+    {% include "core/form-errors.html" %}
     {{ form.as_div }}
     <button class="primary">Save settings</button>
   </form>

@@ -15,6 +15,8 @@ from django.contrib.auth.models import AnonymousUser
 from django.http import HttpResponse, HttpResponseNotFound
 from django.views.decorators.csrf import csrf_exempt
 
+from core.models import SiteSettings
+
 from accounts.permissions import can_read_repository, can_write_repository
 
 from .models import Repository
@@ -127,7 +129,7 @@ def serve_repository(request, owner, name, endpoint, service):
                 return HttpResponse(status=413)
         elif encoding != "identity":
             return HttpResponse(status=415)
-        if writing and disk_usage(repository_path(repo.id)) + len(body) > settings.GIT_STORAGE_LIMIT:
+        if writing and disk_usage(repository_path(repo.id)) + len(body) > SiteSettings.current().storage_limit_bytes:
             return HttpResponse("Repository storage limit reached", status=413)
 
     environment = git_environment() | {

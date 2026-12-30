@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}{{ title }} · SitClub{% endblock %}
+{% block content %}
+  <h1>{{ title }}</h1>
+  {% if is_draft %}<p>This policy is a draft and needs review before public hosting.</p>{% endif %}
+  <div class="policy-text">{{ policy_text|linebreaks }}</div>
+  {% if site_configuration.operator_configured %}
+    <h2>Operator contact</h2>
+    <address>
+      {{ site_configuration.operator_name }}<br>
+      <a href="mailto:{{ site_configuration.operator_contact }}">{{ site_configuration.operator_contact }}</a><br>
+      {{ site_configuration.operator_address|linebreaksbr }}
+    </address>
+  {% endif %}
+{% endblock %}
