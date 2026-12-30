@@ -12,6 +12,14 @@
       <li>No repositories yet.</li>
     {% endfor %}
   </ul>
+  {% if shared_repositories %}
+    <h2>Shared repositories</h2>
+    <ul>
+      {% for repo in shared_repositories %}
+        <li><a href="{% url 'repository' repo.owner.username repo.name %}">{{ repo.owner.username }}/{{ repo.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
   <h2>Settings</h2>
   <ul>
     <li><a href="{% url 'git-tokens' %}">Git access tokens</a></li>

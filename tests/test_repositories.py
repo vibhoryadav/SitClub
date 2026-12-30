@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from django.contrib.auth import get_user_model
 from django.test import Client, LiveServerTestCase, override_settings
 
-from repositories.models import AccessToken, Repository
+from repositories.models import AccessToken, Collaborator, Repository
 from repositories.storage import repository_path
 from repositories.tokens import issue_token
 
@@ -34,7 +34,12 @@ class RepositoryTests(LiveServerTestCase):
         self.web_path = "/repositories/owner/project/"
 
     def post(self, url, data):
-        page = "/account/tokens/" if url.endswith("/revoke/") else url
+        if url.endswith("/revoke/"):
+            page = "/account/tokens/"
+        elif url.endswith("/remove/"):
+            page = url.removesuffix("/remove/").rsplit("/", 1)[0] + "/"
+        else:
+            page = url
         self.browser.get(page)
         return self.browser.post(url, data, HTTP_X_CSRFTOKEN=self.browser.cookies["csrftoken"].value)
 
@@ -83,6 +88,30 @@ class RepositoryTests(LiveServerTestCase):
         self.assertNotIn(self.secret, token.digest)
         self.assertEqual(self.post(f"/account/tokens/{token.pk}/revoke/", {}).status_code, 302)
         self.git("-C", "clone", "fetch", "origin", auth=auth, success=False)
+
+    def test_collaborator_git_roles_and_removal(self):
+        remote = self.live_server_url + self.git_path
+        auth = self.auth("outsider", issue_token(self.outsider, "Member token"))
+        owner_auth = self.auth("owner", self.secret)
+        self.git("init", "--initial-branch=main", "source")
+        self.git("-C", "source", "commit", "--allow-empty", "-m", "First")
+        self.git("-C", "source", "push", remote, "main", auth=owner_auth)
+        collaborators = self.web_path + "collaborators/"
+        self.assertEqual(self.post(collaborators, {"username": "outsider", "role": "read"}).status_code, 302)
+        self.git("clone", remote, "member-clone", auth=auth)
+        self.git("-C", "source", "push", remote, "main:collaboration", auth=auth, success=False)
+        self.assertEqual(self.post(collaborators, {"username": "outsider", "role": "write"}).status_code, 302)
+        self.git("-C", "source", "push", remote, "main:collaboration", auth=auth)
+        outsider = Client(HTTP_HOST="localhost")
+        outsider.force_login(self.outsider)
+        self.assertContains(outsider.get(self.web_path), "project")
+        self.assertContains(outsider.get("/account/"), "owner/project")
+        self.assertEqual(outsider.get(collaborators).status_code, 404)
+        self.assertEqual(outsider.post(self.web_path + "settings/", {"delete": "yes"}).status_code, 404)
+        member = Collaborator.objects.get(repository=self.repo, user=self.outsider)
+        self.assertEqual(self.post(f"{collaborators}{member.pk}/remove/", {}).status_code, 302)
+        self.git("-C", "member-clone", "fetch", "origin", auth=auth, success=False)
+        self.assertEqual(outsider.get(self.web_path).status_code, 404)
 
     def test_private_resources_and_invalid_routes(self):
         client = Client(HTTP_HOST="localhost")

@@ -83,3 +83,24 @@ Verification
 - `docker compose exec -T app python -m pytest -q` — 20 passed.
 
 README rendering uses a limited Markdown renderer with literal HTML, links and images.
+
+## M4 · Milestone 5 — Collaborators and issues
+
+Date 2026-12-31
+
+- Added owner-managed read and write collaborator roles and a shared repository
+  list in account settings.
+- Added issue creation, comments, open and closed lists, and explicit close and
+  reopen actions. Issue authors, writers and owners can change issue state.
+- Account deletion preserves issue and comment text in other repositories and
+  clears author attribution.
+
+Verification
+
+- `python -m pytest -q` — 25 passed without warnings. Coverage includes real Git
+  read and write role checks, revoked access, issue visibility, CSRF, escaping,
+  and author anonymization.
+- `python manage.py check` — no issues.
+- `python manage.py makemigrations --check --dry-run` — no changes detected.
+- `docker compose up --build -d` — app and proxy started, HTTP smoke test passed.
+- `docker compose exec -T app python -m pytest -q` — 25 passed without warnings.

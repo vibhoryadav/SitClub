@@ -9,6 +9,7 @@
   <nav class="repository-nav" aria-label="Repository">
     <a href="{{ code_url }}{% if branch %}?branch={{ branch|urlencode:'' }}{% endif %}"{% if page == "code" %} aria-current="page"{% endif %}>Code</a>
     <a href="{{ history_url }}{% if branch %}?branch={{ branch|urlencode:'' }}{% endif %}"{% if page == "history" %} aria-current="page"{% endif %}>Commits</a>
+    <a href="{% url 'repository-issues' repo.owner.username repo.name %}">Issues</a>
     {% if can_manage %}<a href="{% url 'repository-settings' repo.owner.username repo.name %}">Settings</a>{% endif %}
   </nav>
   {% if branches %}

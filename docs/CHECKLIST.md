@@ -1,6 +1,6 @@
 # Requirements evidence
 
-Status reflects milestones 1 through 4. FAIL means the requirement is not implemented
+Status reflects milestones 1 through 5. FAIL means the requirement is not implemented
 or has no verification yet. Later milestones must replace these entries with
 specific evidence. NEEDS HUMAN indicates a manual check still required.
 
@@ -16,7 +16,7 @@ specific evidence. NEEDS HUMAN indicates a manual check still required.
 | Request smuggling | FAIL | Proxy configuration needs production hardening and integration tests. |
 | Cache poisoning | PASS | Host rejection and authenticated no-store are covered by HTTP tests. |
 | Spoofed IP | FAIL | Local proxy overwrites X-Forwarded-For in `nginx.conf`; deployment trust boundary needs testing. |
-| Permission checks | FAIL | Account ownership is covered by tests in milestone 2. Owner-only writes and public/private reads are verified in Git integration tests. Collaborator permissions remain for milestone 5. |
+| Permission checks | PASS | Account ownership and issue access use the shared permission module. Real Git integration tests cover read-only push denial, write access, and removal. |
 | Random tokens | PASS | Token issuance uses Python secrets. The token lifecycle test checks one-time display and revocation. |
 | Constant-time comparisons | PASS | Source check of `repositories/tokens.py` confirms digest comparison uses `hmac.compare_digest`. |
 | Padding oracle | N/A | No custom encryption or decryption is implemented. Recheck at release. |

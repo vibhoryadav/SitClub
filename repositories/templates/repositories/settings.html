@@ -1,6 +1,7 @@
 {% extends "core/base.html" %}
 {% block content %}
   <h1>Repository settings</h1>
+  <p><a href="{% url 'repository-collaborators' repo.owner.username repo.name %}">Manage collaborators</a></p>
   <form method="post" class="account-form">
     {% csrf_token %}
     {{ form.as_div }}

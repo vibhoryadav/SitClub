@@ -46,6 +46,8 @@ def account(request):
     require_account_owner(request)
     return render(request, "accounts/account.html", {
         "repositories": Repository.objects.filter(owner=request.user).order_by("name"),
+        "shared_repositories": Repository.objects.filter(collaborators__user=request.user)
+        .select_related("owner").order_by("owner__username", "name"),
     })
 
 

@@ -1,0 +1,23 @@
+{% extends "core/base.html" %}
+{% block title %}Collaborators · {{ repo.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'repository-settings' repo.owner.username repo.name %}">Repository settings</a></p>
+  <h1>Collaborators</h1>
+  <p>Read allows browsing and fetching. Write also allows pushing and closing or reopening issues.</p>
+  <form method="post" class="account-form">
+    {% csrf_token %}
+    {% if form.errors %}<p role="alert">Check the errors below.</p>{% endif %}
+    {{ form.as_div }}
+    <button class="primary">Save collaborator</button>
+  </form>
+  <ul class="repository-list">
+    {% for member in members %}
+      <li>
+        <p>{{ member.user.username }} · {{ member.get_role_display }}</p>
+        <form method="post" action="{% url 'repository-remove-collaborator' repo.owner.username repo.name member.pk %}">
+          {% csrf_token %}<button>Remove {{ member.user.username }}</button>
+        </form>
+      </li>
+    {% empty %}<li>No collaborators yet.</li>{% endfor %}
+  </ul>
+{% endblock %}

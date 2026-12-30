@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% block title %}Issues · {{ repo.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'repository' repo.owner.username repo.name %}">{{ repo.owner.username }}/{{ repo.name }}</a></p>
+  <h1>Issues</h1>
+  {% if can_participate %}<p><a href="{% url 'repository-new-issue' repo.owner.username repo.name %}">Open an issue</a></p>{% endif %}
+  <nav class="repository-nav" aria-label="Issue states">
+    <a href="?state=open"{% if state == 'open' %} aria-current="page"{% endif %}>Open</a>
+    <a href="?state=closed"{% if state == 'closed' %} aria-current="page"{% endif %}>Closed</a>
+  </nav>
+  <ul class="repository-list">
+    {% for issue in issues %}
+      <li>
+        <a href="{% url 'repository-issue' repo.owner.username repo.name issue.pk %}">{{ issue.title }}</a>
+        <p>#{{ issue.pk }} · {{ issue.author.username|default:"Deleted account" }} · {{ issue.created_at|date:"Y-m-d" }}</p>
+      </li>
+    {% empty %}<li>No {{ state }} issues.</li>{% endfor %}
+  </ul>
+  {% if issues.has_other_pages %}
+    <nav class="repository-nav" aria-label="Issue pages">
+      {% if issues.has_previous %}<a href="?state={{ state }}&amp;page={{ issues.previous_page_number }}">Newer issues</a>{% endif %}
+      {% if issues.has_next %}<a href="?state={{ state }}&amp;page={{ issues.next_page_number }}">Older issues</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

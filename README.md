@@ -36,7 +36,7 @@ The example file documents local settings and is not loaded automatically.
 ## Use Git over HTTP
 
 Sign in, create a repository, then copy its clone URL. Public repositories can
-be cloned and fetched anonymously. Pushes require an owner access token.
+be cloned and fetched anonymously. Pushes require an access token from the owner or a write collaborator.
 Create or revoke tokens under **Account → Git access tokens**.
 
 Private and missing repositories both return HTTP 404 without valid access.
@@ -73,6 +73,17 @@ Symbolic links and submodules appear in listings without being followed.
 README previews support headings, unordered lists, paragraphs, and fenced and
 inline code. HTML and Markdown links or images remain text so repository content
 cannot trigger scripts or remote asset requests.
+
+## Collaborate on a repository
+
+Owners can add, change, or remove collaborators from repository settings.
+Read collaborators can browse, clone, and fetch. Write collaborators can also
+push. Shared repositories appear on collaborators' account pages.
+
+Signed-in users with read access can open issues and add comments, including
+on closed issues. Issue authors, write collaborators, and repository owners can
+close or reopen issues. When an account is deleted, issues and comments it
+authored in other repositories remain and display “Deleted account” as the author.
 
 ## Verify
 

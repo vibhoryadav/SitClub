@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+{% block title %}{{ issue.title }} · {{ repo.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'repository-issues' repo.owner.username repo.name %}">Issues</a></p>
+  <h1>{{ issue.title }}</h1>
+  <p>{% if issue.is_open %}Open{% else %}Closed{% endif %} · #{{ issue.pk }} · {{ issue.author.username|default:"Deleted account" }}</p>
+  {% if issue.body %}<p class="issue-body">{{ issue.body }}</p>{% endif %}
+  {% if can_change_state %}
+    <form method="post" class="account-form" action="{% url 'repository-issue-state' repo.owner.username repo.name issue.pk %}">
+      {% csrf_token %}
+      {% if issue.is_open %}<button name="state" value="closed">Close issue</button>
+      {% else %}<button name="state" value="open">Reopen issue</button>{% endif %}
+    </form>
+  {% endif %}
+  <h2>Comments</h2>
+  <ul class="repository-list">
+    {% for comment in comments %}
+      <li id="comment-{{ comment.pk }}">
+        <p>{{ comment.author.username|default:"Deleted account" }} · {{ comment.created_at|date:"Y-m-d" }}</p>
+        <p class="issue-body">{{ comment.body }}</p>
+      </li>
+    {% empty %}<li>No comments yet.</li>{% endfor %}
+  </ul>
+  {% if comments.has_other_pages %}
+    <nav class="repository-nav" aria-label="Comment pages">
+      {% if comments.has_previous %}<a href="?page={{ comments.previous_page_number }}">Earlier comments</a>{% endif %}
+      {% if comments.has_next %}<a href="?page={{ comments.next_page_number }}">Later comments</a>{% endif %}
+    </nav>
+  {% endif %}
+  {% if can_participate %}
+    <form method="post" class="account-form">
+      {% csrf_token %}
+      {% if form.errors %}<p role="alert">Check the errors below.</p>{% endif %}
+      {{ form.as_div }}
+      <button class="primary">Add comment</button>
+    </form>
+  {% endif %}
+{% endblock %}

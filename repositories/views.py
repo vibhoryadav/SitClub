@@ -8,7 +8,7 @@ from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
-from accounts.permissions import can_read_repository, can_write_repository
+from accounts.permissions import can_manage_repository, can_read_repository
 
 from . import browse
 from .readme import render_readme
@@ -64,7 +64,7 @@ def detail(request, owner, name, page="code", oid=None):
         return not_found()
     context = {
         "repo": repo,
-        "can_manage": can_write_repository(request.user, repo),
+        "can_manage": can_manage_repository(request.user, repo),
         "page": page,
     }
     try:
@@ -143,7 +143,7 @@ def load_tree(context, repo, tip, path, raw):
 def settings_view(request, owner, name):
     with storage_lock():
         repo = Repository.objects.select_related("owner").filter(owner__username=owner, name=name).first()
-        if not repo or not can_write_repository(request.user, repo):
+        if not repo or not can_manage_repository(request.user, repo):
             return not_found()
         if request.method == "POST" and request.POST.get("delete") == "yes":
             with transaction.atomic():
@@ -160,7 +160,7 @@ def settings_view(request, owner, name):
                 form.add_error("name", "You already have a repository with this name.")
             else:
                 return redirect("repository", owner=owner, name=repo.name)
-    return render(request, "repositories/settings.html", {"form": form})
+    return render(request, "repositories/settings.html", {"form": form, "repo": repo})
 
 
 @login_required

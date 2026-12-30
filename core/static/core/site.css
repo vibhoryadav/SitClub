@@ -133,3 +133,7 @@ button.primary { color: var(--panel); background: var(--accent); }
 .repository-readme { margin-block-end: var(--space-6); overflow-wrap: anywhere; }
 .repository-source, .repository-readme pre { overflow: auto; }
 .clone-command { overflow-wrap: anywhere; }
+
+.issue-body { white-space: pre-wrap; overflow-wrap: anywhere; margin-block: var(--space-3); }
+.account-form textarea { display: block; max-width: 100%; width: 100%; font: inherit; }
+.account-form select { min-height: 44px; font: inherit; }
